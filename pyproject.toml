@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillmatch"
+version = "0.1.0"
+description = "SkillMatch: tech job and skill matching platform built on real public job data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "sqlalchemy>=2.0.30",
+  "alembic>=1.13",
+  "psycopg[binary]>=3.1",
+  "httpx>=0.27",
+  "tenacity>=8.3",
+  "beautifulsoup4>=4.12",
+  "rapidfuzz>=3.9",
+  "python-dateutil>=2.9",
+  "pandas>=2.2",
+  "duckdb>=1.0",
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "scikit-learn>=1.5",
+  "rank-bm25>=0.2.2",
+  "spacy>=3.7,<4",
+  "lightgbm>=4.3",
+  "pypdf>=4.2",
+  "python-docx>=1.1",
+  "python-multipart>=0.0.9",
+  "slowapi>=0.1.9",
+  "typer>=0.12",
+  "rich>=13.7",
+  "pyyaml>=6.0",
+  "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+embeddings = [
+  "sentence-transformers>=3.0",
+  "faiss-cpu>=1.8",
+]
+tracking = ["mlflow>=2.14"]
+notebooks = ["jupyterlab>=4.2", "matplotlib>=3.8"]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+  "pre-commit>=3.7",
+  "types-PyYAML",
+  "types-python-dateutil",
+]
+
+[project.scripts]
+skillmatch = "pipelines.cli:app"
+
+[tool.setuptools.packages.find]
+where = [".", "apps/api"]
+include = ["core*", "pipelines*", "ml*", "skillmatch_api*"]
+
+[tool.setuptools.package-data]
+pipelines = ["skills/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", "apps/web", "alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# RUF001: en dashes in regexes are intentional (they match real text)
+# B005: strip() with a character set is intentional in text cleaning
+ignore = ["B008", "RUF012", "RUF001", "B005"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true
+exclude = ["alembic/", "notebooks/", "apps/web/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["network: tests that call real public APIs (skipped by default)"]

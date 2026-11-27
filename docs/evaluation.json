@@ -1,0 +1,11 @@
+{
+  "generated_at": null,
+  "skills": {
+    "status": "not yet evaluated",
+    "reason": "No gold labels in data/gold/gold_skills.jsonl"
+  },
+  "matching": {
+    "status": "not yet evaluated",
+    "reason": "No human ratings in data/ratings/ratings.jsonl"
+  }
+}

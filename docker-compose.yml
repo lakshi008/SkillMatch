@@ -1,0 +1,92 @@
+# Full local stack.
+#   docker compose up -d --build                      -> db + api + web
+#   docker compose run --rm pipeline                  -> collect + process + build (one-off)
+#   docker compose --profile tracking up -d mlflow    -> optional MLflow UI on :5000
+name: skillmatch
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-skillmatch}:${POSTGRES_PASSWORD:-skillmatch}@db:5432/${POSTGRES_DB:-skillmatch}
+  CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+  ENABLED_SOURCES: ${ENABLED_SOURCES:-remoteok,jobicy,hn_whoishiring,adzuna}
+  ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
+  ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+  ADZUNA_COUNTRY: ${ADZUNA_COUNTRY:-in}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+  MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skillmatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillmatch}
+      POSTGRES_DB: ${POSTGRES_DB:-skillmatch}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillmatch} -d ${POSTGRES_DB:-skillmatch}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        WITH_EMBEDDINGS: ${WITH_EMBEDDINGS:-true}
+    image: skillmatch-api:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *api-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - smdata:/app/data
+      - hfcache:/app/.cache/huggingface
+
+  web:
+    build:
+      context: apps/web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    image: skillmatch-web:local
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+  pipeline:
+    image: skillmatch-api:local
+    profiles: ["jobs"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *api-env
+    volumes:
+      - smdata:/app/data
+      - hfcache:/app/.cache/huggingface
+    command: ["skillmatch", "pipeline"]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    profiles: ["tracking"]
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow:/mlflow
+
+volumes:
+  pgdata:
+  smdata:
+  hfcache:
+  mlflow:

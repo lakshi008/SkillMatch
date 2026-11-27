@@ -1,0 +1,69 @@
+# Daily data collection. PRESENT BUT NOT ACTIVE.
+#
+# Nothing runs until you set the repository variable ENABLE_COLLECTION=true
+# (Settings > Secrets and variables > Actions > Variables). With it set you can run it by
+# hand (Actions > "Collect jobs (daily)" > Run workflow). To run it every day as well,
+# uncomment the `schedule:` block. Needs the DATABASE_URL secret (your hosted Postgres).
+#
+# It builds the same Docker image the API host runs, so the indexes it publishes to
+# Postgres load cleanly there (see docs/DEPLOY.md).
+name: Collect jobs (daily)
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   # 06:17 UTC daily. Avoids minute 00, as Jobicy's fair-use guidance asks.
+  #   - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ vars.ENABLE_COLLECTION == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the pipeline image (same Dockerfile and lock file as the API host)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          load: true
+          tags: skillmatch-api:collect
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Restore raw snapshots
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: skillmatch-data-${{ github.run_id }}
+          restore-keys: skillmatch-data-
+
+      - name: Collect, process, build, publish indexes to Postgres
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          ENABLED_SOURCES: ${{ vars.ENABLED_SOURCES || 'remoteok,jobicy,hn_whoishiring,adzuna' }}
+        run: |
+          mkdir -p data
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e DATABASE_URL -e ADZUNA_APP_ID -e ADZUNA_APP_KEY -e CONTACT_EMAIL -e ENABLED_SOURCES \
+            -e USE_EMBEDDINGS=false -e HOME=/tmp \
+            -v "$PWD/data:/app/data" \
+            skillmatch-api:collect sh -c "skillmatch pipeline --publish && skillmatch status"
+
+      - name: Wake the API so it loads the new indexes (optional)
+        if: ${{ vars.API_URL != '' }}
+        run: curl -fsS --max-time 120 "${{ vars.API_URL }}/health" || true

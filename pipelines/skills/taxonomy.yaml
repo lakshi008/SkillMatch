@@ -1,0 +1,240 @@
+# SkillMatch skill taxonomy (hand-curated for this project, MIT licensed).
+#
+# Each skill: canonical `name`, `category`, optional `aliases` (matched case-insensitively)
+# and optional `exact` (matched case-sensitively, for names that are ordinary words in
+# lower case, e.g. "Go", "R", "Swift", "Rust", "Spark"). Extending it: see
+# docs/SKILL_TAXONOMY.md and `skillmatch suggest-skills`, which mines frequent unknown
+# terms from your collected data for you to review.
+version: 1
+skills:
+  # ---------- Programming languages ----------
+  - {name: Python, category: language, aliases: [python3, python 3]}
+  - {name: Java, category: language, exact: [Java, JAVA]}
+  - {name: JavaScript, category: language, aliases: [javascript, js, es6, ecmascript, vanilla js]}
+  - {name: TypeScript, category: language, aliases: [typescript, ts]}
+  - {name: Go, category: language, aliases: [golang], exact: [Go]}
+  - {name: Rust, category: language, exact: [Rust]}
+  - {name: C++, category: language, aliases: ["c++", cpp, "c++11", "c++17", "c++20"]}
+  - {name: C#, category: language, aliases: ["c#", csharp, "c sharp"]}
+  - {name: C, category: language, aliases: [ansi c, c programming, c language, embedded c], exact: ["C/C++"]}
+  - {name: Ruby, category: language, exact: [Ruby]}
+  - {name: PHP, category: language, aliases: [php, php8]}
+  - {name: Kotlin, category: language, aliases: [kotlin]}
+  - {name: Swift, category: language, aliases: [swiftui], exact: [Swift]}
+  - {name: Scala, category: language, aliases: [scala]}
+  - {name: R, category: language, aliases: [r programming, rstudio, tidyverse], exact: [R]}
+  - {name: SQL, category: language, aliases: [sql, t-sql, tsql, pl/sql, plsql, ansi sql]}
+  - {name: Bash, category: language, aliases: [bash, shell scripting, shell script, zsh, unix shell]}
+  - {name: Elixir, category: language, aliases: [elixir]}
+  - {name: Haskell, category: language, aliases: [haskell]}
+  - {name: Dart, category: language, exact: [Dart]}
+  - {name: Julia, category: language, exact: [Julia]}
+  - {name: MATLAB, category: language, aliases: [matlab]}
+  - {name: Perl, category: language, exact: [Perl]}
+  - {name: Lua, category: language, exact: [Lua]}
+  - {name: Clojure, category: language, aliases: [clojure]}
+  - {name: Solidity, category: language, aliases: [solidity]}
+  - {name: Objective-C, category: language, aliases: [objective-c, objective c, objc]}
+  - {name: Erlang, category: language, aliases: [erlang]}
+  - {name: Zig, category: language, exact: [Zig]}
+
+  # ---------- Frontend ----------
+  - {name: React, category: frontend, aliases: [react.js, reactjs, react js], exact: [React]}
+  - {name: Next.js, category: frontend, aliases: [next.js, nextjs, next js]}
+  - {name: Vue.js, category: frontend, aliases: [vue, vue.js, vuejs, vue 3, nuxt, nuxt.js]}
+  - {name: Angular, category: frontend, aliases: [angular, angularjs, angular.js]}
+  - {name: Svelte, category: frontend, aliases: [svelte, sveltekit]}
+  - {name: HTML, category: frontend, aliases: [html, html5]}
+  - {name: CSS, category: frontend, aliases: [css, css3, scss, sass, less css]}
+  - {name: Tailwind CSS, category: frontend, aliases: [tailwind, tailwindcss, tailwind css]}
+  - {name: Redux, category: frontend, aliases: [redux, redux toolkit]}
+  - {name: Webpack, category: frontend, aliases: [webpack, vite, rollup, esbuild]}
+  - {name: jQuery, category: frontend, aliases: [jquery]}
+  - {name: Web Accessibility, category: frontend, aliases: [accessibility, a11y, wcag]}
+  - {name: Storybook, category: frontend, aliases: [storybook]}
+  - {name: D3.js, category: frontend, aliases: [d3, d3.js]}
+  - {name: Three.js, category: frontend, aliases: [three.js, threejs, webgl]}
+
+  # ---------- Backend frameworks & runtimes ----------
+  - {name: Node.js, category: backend, aliases: [node.js, nodejs, node js], exact: [Node]}
+  - {name: Express, category: backend, aliases: [express.js, expressjs], exact: [Express]}
+  - {name: NestJS, category: backend, aliases: [nestjs, nest.js]}
+  - {name: Django, category: backend, aliases: [django, django rest framework, drf]}
+  - {name: Flask, category: backend, aliases: [flask]}
+  - {name: FastAPI, category: backend, aliases: [fastapi]}
+  - {name: Spring, category: backend, aliases: [spring boot, springboot, spring framework, spring mvc]}
+  - {name: .NET, category: backend, aliases: [.net, dotnet, .net core, asp.net, asp.net core]}
+  - {name: Ruby on Rails, category: backend, aliases: [rails, ruby on rails, ror]}
+  - {name: Laravel, category: backend, aliases: [laravel]}
+  - {name: Symfony, category: backend, aliases: [symfony]}
+  - {name: GraphQL, category: backend, aliases: [graphql, apollo]}
+  - {name: REST APIs, category: backend, aliases: [restful, rest api, rest apis, restful apis, restful api]}
+  - {name: gRPC, category: backend, aliases: [grpc, protobuf, protocol buffers]}
+  - {name: Microservices, category: backend, aliases: [microservices, microservice, micro-services, service-oriented architecture, soa]}
+  - {name: Deno, category: backend, exact: [Deno]}
+  - {name: Phoenix, category: backend, exact: [Phoenix]}
+  - {name: WebSockets, category: backend, aliases: [websockets, websocket, socket.io]}
+  - {name: Hibernate, category: backend, aliases: [hibernate, jpa]}
+
+  # ---------- Databases & storage ----------
+  - {name: PostgreSQL, category: database, aliases: [postgres, postgresql, postgre, psql]}
+  - {name: MySQL, category: database, aliases: [mysql, mariadb]}
+  - {name: MongoDB, category: database, aliases: [mongodb, mongo, mongoose]}
+  - {name: Redis, category: database, aliases: [redis]}
+  - {name: Elasticsearch, category: database, aliases: [elasticsearch, elastic search, opensearch, elk stack, elk]}
+  - {name: SQLite, category: database, aliases: [sqlite]}
+  - {name: Microsoft SQL Server, category: database, aliases: [sql server, mssql, ms sql]}
+  - {name: Oracle Database, category: database, aliases: [oracle db, oracle database], exact: [Oracle]}
+  - {name: Cassandra, category: database, aliases: [cassandra, scylladb]}
+  - {name: DynamoDB, category: database, aliases: [dynamodb]}
+  - {name: Neo4j, category: database, aliases: [neo4j, graph database, graph databases]}
+  - {name: ClickHouse, category: database, aliases: [clickhouse]}
+  - {name: Firebase, category: database, aliases: [firebase, firestore]}
+  - {name: Supabase, category: database, aliases: [supabase]}
+  - {name: Vector Databases, category: database, aliases: [vector database, vector databases, pinecone, weaviate, qdrant, milvus, pgvector, chroma db, chromadb]}
+  - {name: NoSQL, category: database, aliases: [nosql]}
+  - {name: Prisma, category: database, aliases: [prisma]}
+  - {name: SQLAlchemy, category: database, aliases: [sqlalchemy]}
+
+  # ---------- Cloud ----------
+  - {name: AWS, category: cloud, aliases: [aws, amazon web services, ec2, s3, aws lambda, cloudformation, ecs, eks, rds, sqs, sns]}
+  - {name: Google Cloud, category: cloud, aliases: [gcp, google cloud, google cloud platform, bigquery ml, cloud run, gke]}
+  - {name: Azure, category: cloud, aliases: [azure, microsoft azure, azure devops, aks]}
+  - {name: Serverless, category: cloud, aliases: [serverless, lambda functions, cloud functions]}
+  - {name: Cloudflare, category: cloud, aliases: [cloudflare, cloudflare workers]}
+  - {name: Vercel, category: cloud, aliases: [vercel]}
+  - {name: Heroku, category: cloud, aliases: [heroku]}
+  - {name: DigitalOcean, category: cloud, aliases: [digitalocean, digital ocean]}
+
+  # ---------- DevOps & infrastructure ----------
+  - {name: Docker, category: devops, aliases: [docker, dockerfile, docker compose, docker-compose, containers, containerization]}
+  - {name: Kubernetes, category: devops, aliases: [kubernetes, k8s, helm, openshift]}
+  - {name: Terraform, category: devops, aliases: [terraform, opentofu, hcl]}
+  - {name: Ansible, category: devops, aliases: [ansible]}
+  - {name: CI/CD, category: devops, aliases: [ci/cd, ci cd, continuous integration, continuous delivery, continuous deployment, ci pipelines]}
+  - {name: GitHub Actions, category: devops, aliases: [github actions]}
+  - {name: Jenkins, category: devops, aliases: [jenkins]}
+  - {name: GitLab CI, category: devops, aliases: [gitlab ci, gitlab-ci, gitlab ci/cd]}
+  - {name: ArgoCD, category: devops, aliases: [argocd, argo cd, gitops, flux cd]}
+  - {name: Linux, category: devops, aliases: [linux, unix, ubuntu, debian, centos, rhel]}
+  - {name: Nginx, category: devops, aliases: [nginx]}
+  - {name: Prometheus, category: devops, aliases: [prometheus]}
+  - {name: Grafana, category: devops, aliases: [grafana]}
+  - {name: Datadog, category: devops, aliases: [datadog]}
+  - {name: Observability, category: devops, aliases: [observability, monitoring and alerting, opentelemetry, otel, distributed tracing]}
+  - {name: Infrastructure as Code, category: devops, aliases: [infrastructure as code, iac, pulumi, cdk]}
+  - {name: Networking, category: devops, aliases: [tcp/ip, dns, load balancing, networking, vpn, bgp]}
+  - {name: Site Reliability Engineering, category: devops, aliases: [sre, site reliability engineering, incident response, on-call, slos]}
+
+  # ---------- Data engineering ----------
+  - {name: Apache Spark, category: data_engineering, aliases: [apache spark, pyspark, spark sql, databricks], exact: [Spark]}
+  - {name: Apache Kafka, category: data_engineering, aliases: [kafka, apache kafka, confluent, kafka streams]}
+  - {name: Apache Airflow, category: data_engineering, aliases: [airflow, apache airflow, dagster, prefect]}
+  - {name: dbt, category: data_engineering, aliases: [dbt, data build tool]}
+  - {name: Snowflake, category: data_engineering, aliases: [snowflake]}
+  - {name: BigQuery, category: data_engineering, aliases: [bigquery, big query]}
+  - {name: Redshift, category: data_engineering, aliases: [redshift, amazon redshift]}
+  - {name: ETL, category: data_engineering, aliases: [etl, elt, etl pipelines, data pipelines, data pipeline]}
+  - {name: Hadoop, category: data_engineering, aliases: [hadoop, hdfs, hive, mapreduce]}
+  - {name: Apache Flink, category: data_engineering, aliases: [flink, apache flink]}
+  - {name: Data Warehousing, category: data_engineering, aliases: [data warehouse, data warehousing, data lake, lakehouse, data modeling, data modelling, dimensional modeling]}
+  - {name: Delta Lake, category: data_engineering, aliases: [delta lake, apache iceberg, iceberg, apache hudi]}
+  - {name: Pandas, category: data_engineering, aliases: [pandas]}
+  - {name: Polars, category: data_engineering, aliases: [polars]}
+  - {name: DuckDB, category: data_engineering, aliases: [duckdb]}
+  - {name: NumPy, category: data_engineering, aliases: [numpy]}
+  - {name: Fivetran, category: data_engineering, aliases: [fivetran, airbyte, stitch]}
+
+  # ---------- Data analytics & BI ----------
+  - {name: Tableau, category: analytics, aliases: [tableau]}
+  - {name: Power BI, category: analytics, aliases: [power bi, powerbi, dax]}
+  - {name: Looker, category: analytics, aliases: [looker, lookml, looker studio]}
+  - {name: Excel, category: analytics, aliases: [microsoft excel, ms excel, spreadsheets, vba], exact: [Excel]}
+  - {name: Statistics, category: analytics, aliases: [statistics, statistical analysis, statistical modeling, statistical modelling, hypothesis testing, bayesian statistics, probability]}
+  - {name: A/B Testing, category: analytics, aliases: [a/b testing, ab testing, a/b tests, experimentation, causal inference]}
+  - {name: Data Visualization, category: analytics, aliases: [data visualization, data visualisation, matplotlib, seaborn, plotly]}
+  - {name: Product Analytics, category: analytics, aliases: [product analytics, mixpanel, amplitude, google analytics]}
+  - {name: Metabase, category: analytics, aliases: [metabase, superset, apache superset]}
+
+  # ---------- Machine learning & data science ----------
+  - {name: Machine Learning, category: ml, aliases: [machine learning, ml models, ml model, ml systems, predictive modeling, predictive modelling]}
+  - {name: Deep Learning, category: ml, aliases: [deep learning, neural networks, neural network, cnn, rnn]}
+  - {name: PyTorch, category: ml, aliases: [pytorch, torch, pytorch lightning]}
+  - {name: TensorFlow, category: ml, aliases: [tensorflow, tf2, keras]}
+  - {name: scikit-learn, category: ml, aliases: [scikit-learn, sklearn, scikit learn]}
+  - {name: XGBoost, category: ml, aliases: [xgboost, lightgbm, catboost, gradient boosting]}
+  - {name: NLP, category: ml, aliases: [nlp, natural language processing, text mining, spacy, nltk]}
+  - {name: Computer Vision, category: ml, aliases: [computer vision, image processing, opencv, object detection, image segmentation]}
+  - {name: MLOps, category: ml, aliases: [mlops, ml ops, model deployment, model serving, ml pipelines, kubeflow, sagemaker, vertex ai]}
+  - {name: MLflow, category: ml, aliases: [mlflow, weights & biases, wandb, experiment tracking]}
+  - {name: Recommender Systems, category: ml, aliases: [recommender systems, recommendation systems, recommender system, recommendation engine, ranking systems, learning to rank]}
+  - {name: Time Series, category: ml, aliases: [time series, forecasting, time-series analysis, time series analysis]}
+  - {name: Reinforcement Learning, category: ml, aliases: [reinforcement learning, rlhf]}
+  - {name: Feature Engineering, category: ml, aliases: [feature engineering, feature store, feature stores]}
+  - {name: Jupyter, category: ml, aliases: [jupyter, jupyter notebooks, jupyterlab]}
+  - {name: Hugging Face, category: ml, aliases: [hugging face, huggingface, transformers library]}
+  - {name: JAX, category: ml, exact: [JAX]}
+  - {name: CUDA, category: ml, aliases: [cuda, gpu programming, triton kernels]}
+  - {name: Data Science, category: ml, aliases: [data science]}
+
+  # ---------- Generative AI / LLMs ----------
+  - {name: LLMs, category: ai, aliases: [llm, llms, large language models, large language model, foundation models, gpt, openai api, anthropic api, claude api]}
+  - {name: Generative AI, category: ai, aliases: [generative ai, genai, gen ai, diffusion models, stable diffusion]}
+  - {name: RAG, category: ai, aliases: [rag, retrieval augmented generation, retrieval-augmented generation]}
+  - {name: Prompt Engineering, category: ai, aliases: [prompt engineering, prompt design]}
+  - {name: LangChain, category: ai, aliases: [langchain, llamaindex, llama index, langgraph]}
+  - {name: AI Agents, category: ai, aliases: [ai agents, llm agents, agentic, agentic workflows, autonomous agents]}
+  - {name: Fine-tuning, category: ai, aliases: [fine-tuning, fine tuning, finetuning, lora, peft, qlora]}
+  - {name: Embeddings, category: ai, aliases: [embeddings, vector embeddings, semantic search, sentence-transformers]}
+  - {name: LLM Evaluation, category: ai, aliases: [llm evaluation, evals, model evaluation]}
+
+  # ---------- Mobile ----------
+  - {name: iOS Development, category: mobile, aliases: [ios, ios development, uikit, xcode, cocoapods]}
+  - {name: Android Development, category: mobile, aliases: [android, android development, android sdk, jetpack compose]}
+  - {name: React Native, category: mobile, aliases: [react native, react-native]}
+  - {name: Flutter, category: mobile, aliases: [flutter]}
+
+  # ---------- Testing & quality ----------
+  - {name: Unit Testing, category: testing, aliases: [unit testing, unit tests, tdd, test-driven development, test driven development]}
+  - {name: Jest, category: testing, aliases: [jest, vitest, mocha, jasmine]}
+  - {name: Pytest, category: testing, aliases: [pytest]}
+  - {name: Cypress, category: testing, aliases: [cypress]}
+  - {name: Playwright, category: testing, aliases: [playwright, puppeteer]}
+  - {name: Selenium, category: testing, aliases: [selenium, webdriver]}
+  - {name: JUnit, category: testing, aliases: [junit, testng, mockito]}
+  - {name: Test Automation, category: testing, aliases: [test automation, automated testing, qa automation, end-to-end testing, e2e testing, integration testing]}
+  - {name: Performance Testing, category: testing, aliases: [performance testing, load testing, jmeter, k6, locust]}
+
+  # ---------- Security ----------
+  - {name: Application Security, category: security, aliases: [application security, appsec, owasp, secure coding, sast, dast]}
+  - {name: Penetration Testing, category: security, aliases: [penetration testing, pentesting, pen testing, ethical hacking, red team, burp suite]}
+  - {name: Cloud Security, category: security, aliases: [cloud security, iam, identity and access management]}
+  - {name: Network Security, category: security, aliases: [network security, firewalls, ids/ips, zero trust]}
+  - {name: SIEM, category: security, aliases: [siem, splunk, security operations, soc, threat detection, threat hunting]}
+  - {name: Cryptography, category: security, aliases: [cryptography, encryption, pki, tls]}
+  - {name: Compliance, category: security, aliases: [soc 2, soc2, iso 27001, gdpr, hipaa, pci dss, pci-dss]}
+  - {name: OAuth, category: security, aliases: [oauth, oauth2, oauth 2.0, openid connect, oidc, saml, sso, jwt]}
+  - {name: Vulnerability Management, category: security, aliases: [vulnerability management, vulnerability assessment, threat modeling, threat modelling]}
+
+  # ---------- Tools & practices ----------
+  - {name: Git, category: tools, aliases: [git, github, gitlab, bitbucket, version control]}
+  - {name: Jira, category: tools, aliases: [jira, confluence]}
+  - {name: Agile, category: practices, aliases: [agile, scrum, kanban, sprint planning]}
+  - {name: System Design, category: practices, aliases: [system design, distributed systems, scalability, high availability, software architecture, systems architecture]}
+  - {name: Data Structures & Algorithms, category: practices, aliases: [data structures, algorithms, data structures and algorithms, dsa]}
+  - {name: Object-Oriented Programming, category: practices, aliases: [object-oriented programming, object oriented programming, oop, design patterns, solid principles]}
+  - {name: Functional Programming, category: practices, aliases: [functional programming]}
+  - {name: Code Review, category: practices, aliases: [code review, code reviews]}
+  - {name: Event-Driven Architecture, category: practices, aliases: [event-driven, event driven architecture, event-driven architecture, message queues, message queue, rabbitmq, pub/sub, event sourcing, cqrs]}
+  - {name: API Design, category: practices, aliases: [api design, openapi, swagger]}
+  - {name: Caching, category: practices, aliases: [caching, cdn, memcached]}
+  - {name: Concurrency, category: practices, aliases: [concurrency, multithreading, async programming, asynchronous programming, parallel computing]}
+  - {name: Figma, category: design, aliases: [figma, sketch app, adobe xd]}
+  - {name: UI/UX Design, category: design, aliases: [ui/ux, ux design, ui design, user experience, user research, wireframing, prototyping]}
+  - {name: Blockchain, category: domain, aliases: [blockchain, web3, ethereum, smart contracts, defi]}
+  - {name: Embedded Systems, category: domain, aliases: [embedded systems, firmware, rtos, microcontrollers, arm cortex, fpga, verilog, vhdl]}
+  - {name: Game Development, category: domain, aliases: [unreal engine, game development, gamedev, godot], exact: [Unity]}
+  - {name: SEO, category: domain, aliases: [seo, search engine optimization]}
+  - {name: Salesforce, category: domain, aliases: [salesforce, sfdc]}
+  - {name: SAP, category: domain, exact: [SAP]}
+  - {name: ERP, category: domain, aliases: [erp, netsuite, odoo]}
