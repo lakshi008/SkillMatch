@@ -11,9 +11,9 @@ name: Collect jobs (daily)
 
 on:
   workflow_dispatch:
-  # schedule:
+  schedule:
   #   # 06:17 UTC daily. Avoids minute 00, as Jobicy's fair-use guidance asks.
-  #   - cron: "17 6 * * *"
+  - cron: "17 6 * * *"
 
 permissions:
   contents: read
