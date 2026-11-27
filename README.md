@@ -4,16 +4,18 @@
 
 **Explainable job matching and skill-gap analysis on real tech job postings.**
 
-SkillMatch collects tech postings every day from public job APIs, extracts the skills each one
-asks for, and tells you which jobs your skills already fit, what you're missing, why each job
-ranked where it did, and which single skill would open up the most new jobs.
-**Live demo:** https://skill-match-phi-nine.vercel.app/
+### [Live demo](https://skill-match-phi-nine.vercel.app/)
+
 ![CI](https://github.com/lakshi008/SkillMatch/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 </div>
+
+SkillMatch collects tech postings every day from public job APIs, extracts the skills each one
+asks for, and tells you which jobs your skills already fit, what you're missing, why each job
+ranked where it did, and which single skill would open up the most new jobs.
 
 ## Screenshots
 
